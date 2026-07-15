@@ -1,0 +1,350 @@
+/* Reversey 3.0 drive*/
+/* CSS for navigation */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    background-color: #828282;
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+.navbar {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    width: 100%;
+    padding: 5px;
+    justify-content: center;
+    background-color: #828282; 
+}
+
+	.nav-button {
+		border: none;
+		background: none;
+		cursor: pointer;
+	}
+
+	.nav-button img {
+		width: 110px; /* Adjust as necessary */
+		height: 110px;
+	}
+
+/* 	.nav-button-active {
+    background-color: #828282; /* Set the background color for active buttons 
+}
+ */
+
+.nav-button-active img {
+	width: 120px; 
+	height: 120;
+	border: 10px solid yellow; 
+	padding: 10px; 
+	background-color: #828282;  
+ }
+ 
+.header {
+    position: fixed;
+    top: 127px; /* Adjust this value to match the height of your nav section */
+    left: 0;
+    right: 0;
+    padding: 0px;
+    background-color: #828282;
+    z-index: 1000; /* Ensure it's above other content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping buttons to next line if needed */
+}
+
+/* 	.header actionButton {
+    margin: 13px; /* Adjust margin between buttons 
+}*/ 
+
+	.header button {
+    margin: 3px; /* Adjust margin between buttons */
+    width: 90px; /* Set the width of the buttons */
+    height: 50px; /* Set the height of the buttons */
+    font-size: 14px; /* Set the font size of the text inside the buttons */
+    border-radius: 5px; /* Set the border radius to create rounded corners */
+	cursor: pointer;
+	}
+
+	.header actionButton {
+		margin: 5px; /* Adjust margin between buttons */
+	}
+
+	.header button.active {
+		border: 4px solid yellow;
+		padding: 7.5px;
+		background-color: #828282;
+	}
+
+/* Additional CSS for docsBar buttons */
+.docsBar {
+    position: fixed;
+    top: 180px; /* Adjust this value to match the height of your nav section */
+    overflow: hidden;
+    display: flex;
+    width: 100%;
+    padding:0px;
+    justify-content: center;
+    background-color: #828282; 
+    flex-wrap: wrap; /* Allow wrapping buttons to next line if needed */
+
+}
+	.docsBar button {
+    margin: 6px; /* Adjust margin between buttons */
+    width: 80px; /* Set the width of the buttons */
+    height: 20px; /* Set the height of the buttons */
+    font-size: 10px; /* Set the font size of the text inside the buttons */
+    border-radius: 5px; /* Set the border radius to create rounded corners */
+	cursor: pointer;
+
+	}
+	.docsBar-buttons {
+		margin-top: 1px;
+			Margin-left: 30px;
+
+		text-align: center;
+
+	}
+	.docsCheck button {
+		margin-top: 1px;
+		text-align: center;
+		width: 40px; /* Adjust button size as needed */
+		height: 20px; /* Adjust button size as needed */
+	}
+	.docsBar-button-wrapper {
+		display: inline-block;
+		text-align: center;
+		margin: 5px;
+		margin-right: 0px;
+		margin-left: 0px;
+		vertical-align: top; /* Align buttons and labels vertically */
+	}
+	.docsBar-button-label {
+		display: inline-flex;
+		align-items: right;
+		justify-content: left;
+		background-color: #dddddd;
+		color: #333333;
+		border: 0px solid transparent;
+		width: 20px; /* Adjust button size as needed */
+		height: 0px; /* Adjust button size as needed */
+		margin-right: 70px;
+		cursor: pointer;
+		font-size: 10pt;
+		white-space: nowrap; /* Prevent label text from wrapping */
+	}
+	.docsBar-button:checked + .docsBar-button-label {
+		background-color: #82eefd; /* Change background color when selected */
+		color: #ffffff;
+		border-color: #82eefd;
+	}
+	.docsBar-button-label::after {
+		content: attr(data-label); /* Display label text */
+		margin-left: 5px; /* Adjust margin for separation */
+	}
+	.search-button {
+		background-color: #007bff;
+		color: #ffffff;
+		border: none;
+		border-radius: 20px;
+		padding: 10px 20px;
+		margin: 5px;
+		cursor: pointer;
+		font-size: 12pt;
+	}
+	.docsBar button.active {
+		border: 2px solid yellow;
+		padding: 3px;
+		background-color: #828282;
+	}
+
+/* CSS for Body */
+/* Main content */
+.main {
+    margin-top: 200px; /* Add a top margin to avoid content overlay */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    top: 220px; /* Adjust this value to match the height of your nav section */
+    margin: 0px;
+    padding: 0;
+/*     background-position: center contain;*/
+    background-size: contain;
+    padding-top:0px; /* Adjust this value to match the combined height of your nav and header */
+}
+
+.container1 {
+    display: flex;
+    flex-direction: row;
+    margin-top: 135px; 
+    margin-left: 15px; /* Adjust this value as needed to move the container to the left */
+    width: 95%;
+}
+.container2 {
+    display: flex;
+    flex-direction: row;
+    margin-top:5px; 
+    margin-left: 15px; /* Adjust this value as needed to move the container to the left */
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    margin-top: 2px;
+    margin-left: 15px; /* Adjust this value as needed to move the container to the left */
+    width: 95%;
+}
+
+.column1 {
+    flex: 35%;
+    margin-right: 20px; /* Adjust this margin as needed */
+}
+
+.column2 {
+    flex: 65%;
+}
+
+textarea {
+    width: 100%;
+    padding: 5px;
+    margin: 5px 0 2px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    min-height: 10px;
+   resize: vertical; /* Restrict resizing to the vertical direction */
+}
+
+/* button {
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+}
+ */
+
+#outputPartsConsumed {
+    margin-top: 5px;
+    white-space: pre-wrap;
+    font-size: 16px;
+    max-height: 550px; /* Adjust the maximum height as needed */
+    overflow-y: auto; /* Enable vertical scrolling */
+    border: 1px solid #ccc; /* Optional: adds a border for visual clarity */
+    padding: 10px; /* Optional: for better text readability */
+    margin-top: 5px;
+    margin-bottom: 0px; /* Optional: adds space below the container */
+    resize: vertical; /* Restrict resizing to the vertical direction */
+}
+
+
+#outputactionsPerformed {
+    margin-top: 5px;
+    white-space: pre-wrap;
+    font-size: 16px;
+    max-height: 550px; /* Adjust the maximum height as needed */
+    overflow-y: auto; /* Enable vertical scrolling */
+    border: 1px solid #ccc; /* Optional: adds a border for visual clarity */
+    padding: 10px; /* Optional: for better text readability */
+    margin-top: 5px;
+    margin-bottom: 0px; /* Optional: adds space below the container */
+    resize: vertical; /* Restrict resizing to the vertical direction */
+}
+
+label {
+    font-weight: bold;
+    font-size: 1.2em; /* You can adjust the size as needed */
+    display: block; /* Ensures that the label is on a new line */
+    margin-bottom: 5px; /* Add some margin below the label */
+}
+
+#outputPartsConsumed, #outputactionsPerformed {
+    max-height: 550px; /* Adjust the maximum height as needed */
+    overflow-y: auto; /* Enable vertical scrolling */
+    border: 1px solid #ccc; /* Optional: adds a border for visual clarity */
+    padding: 10px; /* Optional: for better text readability */
+    margin-top: 5px;
+    margin-bottom: 0px; /* Optional: adds space below the container */
+}
+
+@media screen and (max-width: 768px) {
+    .header {
+        position: relative; /* Change position to relative */
+        width: 100%;
+    }
+    .container1, .container {
+        margin-top: 20px; /* Increase margin-top to give space below the header */
+    }
+}
+/* Add this to your CSS */
+.warning-highlight {
+    background-color: #ffcccc !important; /* Light red background */
+    border: 2px solid #ff6666 !important; /* Red border */
+}
+/* CSS for active state of buttons in both navbar and header */
+.navbar .nav-button.active,
+ .header .header-button.active { 
+    border: 2px solid yellow; /* Highlight style for active page */
+    padding: 0px; 
+}
+/* Add styles for the Highlighted text classes */
+.Highlight1 { background-color: #F6DDCC; } /* salmon */
+.Highlight2 { background-color: #FCF3CF; } /* China Ivory */
+.Highlight3 { background-color: #D4EFDF; } /* White Ice (green) */
+.Highlight4 { background-color: #D6EAF8; } /* Pattens Blue */
+.Highlight5 { background-color: #E59866; } /* Porsche (Orange Brown) */
+.Highlight6 { background-color: #F7DC6F; } /* Sweet Corn */
+.Highlight7 { background-color: #7DCEA0; } /* Padua (Med Green) */
+.Highlight8 { background-color: #85C1E9; } /* Sky Blue */
+.Highlight9 { background-color: #C39BD3; } /* Wisteria */
+.Highlight10 { background-color: #F4D03F; } /* Festival (light blue) */
+.Highlight11 { background-color: #e6e6ff; } /* Festival (blue) */
+.Highlight12 { background-color: #4d4dff; } /* Festival (darker blue) */
+.Highlight13 { background-color: #0000cc; } /* Festival (darkest blue) */
+.Highlight14 { background-color: #e6ffe6; } /* Festival (light green) */
+.Highlight15 { background-color: #66ff66; } /* Festival (green) */
+.Highlight16 { background-color: #00e600; } /* Festival (darker green) */
+.Highlight17 { background-color: #fff7e6; } /* Festival (orangish) */
+.Highlight18 { background-color: #ffd480; } /* Festival (darker orangish) */
+.Highlight19 { background-color: #ffaa00; } /* Festival (darkest orangish) */
+.Highlight { background-color: #F9E79F;  } /* Drover (yellow) */
+.Highlightblue { background-color: #82eefd; } /* Electric Blue */
+.Highlightgold { background-color: #FFBE98; } /* Romantic (peach) */
+.Highlightred { background-color: #FF0000; color: white; } /* RED */
+.Highlightgreen { background-color: #00ff00; } /* Lime */
+.highlightDuplication { background-color: #FFFF00; } /* Yellow */
+.redText { color: #FF0000; } /* RED */
+.color-Orange5 { background-color: #935116; color: white; }
+.color-Orange4 { background-color: #CA6F1E; color: white; }
+.color-Orange3 { background-color: #EB984E; color: black; }
+.color-Orange2 { background-color: #F5CBA7; color: black; }
+.color-Orange1 { background-color: #F6DDCC; color: black; }
+.color-Yellow5 { background-color: #9A7D0A; color: white; }
+.color-Yellow4 { background-color: #D4AC0D; color: black; }
+.color-Yellow3 { background-color: #F4D03F; color: black; }
+.color-Yellow2 { background-color: #F9E79F; color: black; }
+.color-Yellow1 { background-color: #FCF3CF; color: black; }
+.color-Green5 { background-color: #1D8348; color: white; }
+.color-Green4 { background-color: #28B463; color: black; }
+.color-Green3 { background-color: #58D68D; color: black; }
+.color-Green2 { background-color: #ABEBC6; color: black; }
+.color-Green1 { background-color: #D5F5E3; color: black; }
+.color-Blue5 { background-color: #21618C; color: white; }
+.color-Blue4 { background-color: #2E86C1; color: black; }
+.color-Blue3 { background-color: #5DADE2; color: black; }
+.color-Blue2 { background-color: #AED6F1; color: black; }
+.color-Blue1 { background-color: #D6EAF8; color: black; }
+.color-Violet5 { background-color: #633974; color: white; }
+.color-Violet4 { background-color: #884EA0; color: black; }
+.color-Violet3 { background-color: #AF7AC5; color: black; }
+.color-Violet2 { background-color: #D7BDE2; color: black; }
+.color-Violet1 { background-color: #E8DAEF; color: black; }
+.white-font { color: white;}

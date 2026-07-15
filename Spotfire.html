@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Reversey 3.0  Test-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reversey Spotfire 4.0</title>
+	    <link rel="shortcut icon" href="site_icon.ico">
+		<link rel="stylesheet" href="reversy.css">
+</head>
+
+<body>
+<div class="nav">
+	<div class="navbar">
+        <button class="nav-button [active-filmarray]" onclick="window.location='FilmArray.html'">
+            <img src="images/filmarray.png" alt="Film Array">
+        </button>
+        <button class="nav-button [active-torch]" onclick="window.location='Torch.html'">
+            <img src="images/torch.png" alt="Torch">
+        </button>
+        <button class="nav-button active [active-spotfire]" onclick="window.location='SpotFire.html'">
+            <img src="images/spotfire.png" alt="SpotFire">
+        </button>
+    </div>
+    <div class="header">
+<!--		<button id="requiredButton" onclick="handleButtonClick(this); scrollToTopAndHighlight(highlightRequired); window.scrollTo(0, 0)" style="background-color: #82eefd;">Required</button> 
+
+ 		<button id="fanPMButton" onclick="handleButtonClick(this); scrollToTopAndHighlight(allPMs2); window.scrollTo(0, 0)" style="background-color: #F9E79F;">2.0 PM</button>
+ -->
+<button id="duplicatesButton" onclick="clearMissingParts(); handleButtonClick(this); scrollToTopAndHighlight(highlightDuplications)" style="background-color: #F9E79F;">Quantity Validation</button>
+
+<button id="searchPartsToActionsButton" onclick="clearMissingParts(); handleButtonClick(this); scrollToTopAndHighlight(PartsToActions)" style="background-color: #F9E79F;">Parts to Actions</button>
+
+<button id="reverseSearchButton" onclick="clearMissingParts(); handleButtonClick(this); scrollToTopAndHighlight(actionToPartsSearchSF)" style="background-color: #F9E79F;">Actions to Parts</button>
+
+<button id="calibrationButton" onclick="clearMissingParts(); handleButtonClick(this); scrollToTopAndHighlight(highlightCal)" style="background-color: #ff7373;">Calibration & TCO</button>
+
+<!-- 		<button id="beadBeaterButton" onclick="handleButtonClick(this); scrollToTopAndHighlight(highlightBB); window.scrollTo(0, 0)" style="background-color: #82eefd;">Bead Beater</button>
+
+		<button id="switchButton" onclick="handleButtonClick(this); scrollToTopAndHighlight(highlightSwitch); window.scrollTo(0, 0)" style="background-color: #00ff00;">Switch</button>
+
+		<button id="subAssyButton" onclick="handleButtonClick(this); scrollToTopAndHighlight(highlightSubAssy); window.scrollTo(0, 0)" style="background-color: #00ff00;">SubAssy Docs</button>
+ -->
+   </div>
+</div>
+
+<div class="main">
+
+    <div class="container1">
+        <div class="column1">
+            <label for="partsConsumed">Parts Consumed</label>
+            <textarea id="partsConsumed"></textarea>
+        </div>
+        <div class="column2">
+            <label for="actionsPerformed">Actions Performed</label>
+            <textarea id="actionsPerformed"></textarea>
+        </div>
+    </div>
+	<div class="container2">
+          <div class="column1">
+              <!-- Place the missingPartsContainer here -->
+            <label for="missingPartsContainer"></label>
+            <div id="missingPartsContainer"></div>
+		</div>
+		</div>
+    <div class="container">
+        <div class="column1">
+            <label for="outputPartsConsumed">Output Parts Consumed</label>
+            <div id="outputPartsConsumed"></div>
+        </div>
+
+        <div class="column2">
+            <label for="outputactionsPerformed">Output Actions Performed</label>
+            <div id="outputactionsPerformed"></div>
+<br>
+            <!-- Place the missingPartsContainer here -->
+<!--             <label for="missingPartsContainer">Missing Parts Consumed</label>
+            <div id="missingPartsContainer"></div> -->
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

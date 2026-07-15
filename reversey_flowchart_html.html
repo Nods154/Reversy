@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reversey JavaScript Application Flowchart</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: white;
+            color: black;
+        }
+        .mermaid {
+            background-color: white !important;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .description {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .color-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Reversey JavaScript Application Flowchart</h1>
+    
+    <div class="description">
+        <h3>Application Overview</h3>
+        <p>This flowchart shows the logic flow of the Reversey JavaScript application, which processes parts consumption data and actions performed during instrument servicing. The application validates part usage, checks for missing components, detects redundancies, and provides visual feedback to technicians.</p>
+    </div>
+
+    <div class="color-legend">
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #e1f5fe;"></div>
+            <span>Start/Initialization</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #fff3e0;"></div>
+            <span>User Input/Selection</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #f3e5f5;"></div>
+            <span>Core Processing</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #e8f5e8;"></div>
+            <span>Part Validation</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #fff9c4;"></div>
+            <span>Decision Points</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #ffebee;"></div>
+            <span>Redundancy Check</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #e0f2f1;"></div>
+            <span>Output/Display</span>
+        </div>
+    </div>
+
+    <div class="mermaid">
+        flowchart TD
+            A[Application Start] --> B[Initialize DOM Elements]
+            B --> C[Set Event Listeners]
+            C --> D[User Input: Parts & Actions Text]
+            
+            D --> E{User Selects Function}
+            
+            E -->|Parts to Actions| F[PartsToActions Function]
+            E -->|Actions to Parts 2.0| G[actionToPartsSearch2]
+            E -->|Actions to Parts Torch| H[actionToPartsSearchT]
+            E -->|All PMs 2.0| I[allPMs2]
+            E -->|All PMs Torch| J[allPMsT]
+            E -->|Highlight Functions| K[Various Highlight Functions]
+            
+            F --> F1[Parse Parts Text]
+            F1 --> F2[Check partsActionsMapping]
+            F2 --> F3[Highlight Matching Parts/Actions]
+            F3 --> L[Update Output Display]
+            
+            G --> M[processActionsToPartsMapping with commonTermToPartsMap]
+            H --> N[processActionsToPartsMapping with torchSpecificTermToPartsMap]
+            I --> O[processActionsToPartsMapping with pmTermToPartsMap]
+            J --> P[processActionsToPartsMapping with torchPmTermToPartsMap]
+            
+            M --> Q[Core Processing Logic]
+            N --> Q
+            O --> Q
+            P --> Q
+            
+            Q --> R{For Each Action Term Found}
+            R --> S[Check Required Parts]
+            S --> T[isPartSatisfiedByParentOrSelf Function]
+            
+            T --> U{Part Check Logic}
+            U -->|Exact Part Found| V[Mark as Satisfied - Direct]
+            U -->|Alternative Part Found| W[Mark as Satisfied - Alternative]
+            U -->|Parent Part Found| X[Mark as Satisfied - Parent]
+            U -->|Not Found| Y[Mark as Missing]
+            
+            V --> Z[Highlight Part Green]
+            W --> Z
+            X --> Z
+            Y --> AA[Add to Missing Parts List]
+            
+            Z --> BB[Continue Processing]
+            AA --> BB
+            
+            BB --> CC{More Parts to Check?}
+            CC -->|Yes| S
+            CC -->|No| DD[Apply Redundancy Check]
+            
+            DD --> EE[checkParentChildRedundancy]
+            EE --> FF{Parent + Child Both Consumed?}
+            FF -->|Yes| GG[Add Redundancy Warning]
+            FF -->|No| HH[No Redundancy Issues]
+            
+            GG --> II[Apply Special Highlighting]
+            II --> JJ[Parent: Orange Border + Green]
+            JJ --> KK[Child: Red with Strikethrough]
+            
+            HH --> L
+            KK --> L
+            
+            L --> LL[Display Results]
+            LL --> MM[Show Missing Parts Warnings]
+            MM --> NN[Show Redundancy Warnings]
+            NN --> OO[End Process]
+            
+            K --> PP{Highlight Type}
+            PP -->|Required| QQ[Highlight Protection Sheets]
+            PP -->|Common Words| RR[Find Common Text]
+            PP -->|Calibration| SS[Highlight Cal Terms]
+            PP -->|Duplications| TT[Find Duplicate Parts]
+            PP -->|Others| UU[Various Highlight Patterns]
+            
+            QQ --> L
+            RR --> L
+            SS --> L
+            TT --> L
+            UU --> L
+            
+            classDef startNode fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000
+            classDef userNode fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#000
+            classDef processNode fill:#f3e5f5,stroke:#4a148c,stroke-width:2px,color:#000
+            classDef validationNode fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px,color:#000
+            classDef decisionNode fill:#fff9c4,stroke:#f57f17,stroke-width:2px,color:#000
+            classDef redundancyNode fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#000
+            classDef outputNode fill:#e0f2f1,stroke:#00695c,stroke-width:2px,color:#000
+            
+            class A startNode
+            class D,E userNode
+            class Q,M,N,O,P processNode
+            class T,S validationNode
+            class U,R,CC,FF,PP decisionNode
+            class EE,DD,GG,II,JJ,KK redundancyNode
+            class L,LL,MM,NN,OO outputNode
+    </div>
+
+    <div class="description">
+        <h3>Key Features Highlighted</h3>
+        <ul>
+            <li><strong>Three-Tier Part Validation:</strong> Checks for exact part match, alternative part match, then parent part match</li>
+            <li><strong>Alternative Parts Support:</strong> Your new feature that handles either/or scenarios (e.g., urethane vs hard seal sheet)</li>
+            <li><strong>Parent-Child Redundancy Detection:</strong> Identifies when both assembly and individual components are consumed</li>
+            <li><strong>Visual Feedback System:</strong> Color-coded highlighting for different statuses and warnings</li>
+            <li><strong>Multiple Processing Modes:</strong> Supports different instrument types (2.0, Torch, SpotFire)</li>
+        </ul>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                background: '#ffffff',
+                primaryColor: '#ffffff',
+                primaryTextColor: '#000000',
+                primaryBorderColor: '#000000',
+                lineColor: '#000000'
+            }
+        });
+    </script>
+</body>
+</html>
